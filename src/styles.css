@@ -326,3 +326,11 @@ legend { font-size: 1rem; font-weight: 500; margin-bottom: 8px; }
   .type-toggle.has-filter, .type-option:has(:checked), .checkbox-option:has(:checked), .editor-tabs .active { outline: 2px solid Highlight; }
   .material-card, .library-banner, .login-panel, .panel, .record { border-color: CanvasText; box-shadow: none; }
 }
+
+.site-footer { position: relative; padding-inline: 34px; }
+.edit-shortcut {
+  position: absolute; inset-inline-end: 2px; bottom: 2px;
+  display: inline-grid; place-items: center; width: 28px; height: 28px; flex: none;
+  color: var(--muted); font-size: 13px; text-decoration: none; border-radius: 50%;
+}
+.edit-shortcut:hover, .edit-shortcut:focus-visible { color: var(--navy); background: #ffffffa6; }
