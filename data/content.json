@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": "publication-03fe876a-6d1d-4f9b-a701-59c0cd5a6335",
-  "updatedAt": "2026-12-29T15:45:41.731Z",
+  "revision": "publication-dcc56b62-3002-40ef-a731-4451120a3df8",
+  "updatedAt": "2026-12-29T16:25:44.016Z",
   "courses": [
     {
       "id": "unity",
@@ -54,6 +54,44 @@
     }
   ],
   "items": [
+    {
+      "id": "item-fb2a3bee-cf95-4492-b4ba-1c7577711107",
+      "addedAt": "2026-12-29T16:25:44.016Z",
+      "updatedAt": "2026-12-29T16:25:44.016Z",
+      "title": "axe-core לבדיקות נגישות אוטומטיות",
+      "description": "מנוע קוד פתוח של Deque לאיתור בעיות נגישות באתרי אינטרנט. אפשר לשלב אותו בבדיקות האוטומטיות של האתר לצד בדיקות נגישות ידניות.",
+      "type": "tool",
+      "url": "https://www.deque.com/axe/axe-core/",
+      "courseIds": [
+        "accessibility",
+        "web-development"
+      ],
+      "keywords": [
+        "Deque",
+        "נגישות",
+        "WCAG",
+        "JavaScript"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "item-5f83eef0-4d58-49fe-a52c-a6e32fd32f14",
+      "addedAt": "2026-12-29T16:25:44.016Z",
+      "updatedAt": "2026-12-29T16:25:44.016Z",
+      "title": "מסך טעינה מותאם אישית ב־Unity WebGL",
+      "description": "איך מחליפים את מסך הטעינה של Unity במסך בעיצוב משלכם? הסרטון מדגים איך להתאים את מסך הטעינה למשחק שרץ בדפדפן.",
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=c6dA80gFPFQ",
+      "courseIds": [
+        "unity"
+      ],
+      "keywords": [
+        "יוניטי",
+        "WebGL",
+        "Loading Screen"
+      ],
+      "status": "published"
+    },
     {
       "id": "item-db8be703-5bc0-4aab-942c-7800d063f4e4",
       "addedAt": "2026-12-29T15:37:34.530Z",
