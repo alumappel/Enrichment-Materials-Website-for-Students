@@ -1,19 +1,20 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { generateKeyPair, SignJWT } from 'jose';
+import { SignJWT } from 'jose';
 import { chromium } from 'playwright-core';
 import { handle } from '../worker.mjs';
 import { site, editorOrigin } from '../src/site.mjs';
 
-const { privateKey, publicKey } = await generateKeyPair('RS256');
+import { digest } from '../auth.mjs';
+const password = crypto.randomUUID();
 const env = {
-  ACCESS_ISSUER: 'https://test.cloudflareaccess.com', ACCESS_AUD: 'test',
-  EDITOR_EMAIL: 'teacher@example.org', GITHUB_TOKEN: crypto.randomUUID()
+  SESSION_KEY:crypto.randomUUID(), PASSWORD_HASH:'salt.'+await digest(password,'salt'),
+  LOGIN_LIMIT:{limit:async()=>({success:true})},
+  EDITOR_EMAIL:'teacher@example.org', GITHUB_TOKEN:crypto.randomUUID()
 };
-const sign = (extra = {}) => new SignJWT({ type: 'app', email: env.EDITOR_EMAIL,
-  sub: 'teacher', iss: env.ACCESS_ISSUER, aud: 'test', exp: Math.floor(Date.now()/1000)+300, ...extra })
-  .setProtectedHeader({ alg: 'RS256' }).sign(privateKey);
+const sign = (extra={}) => new SignJWT({sub:'editor', aud:editorOrigin, iat:Math.floor(Date.now()/1000),
+  exp:Math.floor(Date.now()/1000)+300,...extra}).setProtectedHeader({alg:'HS256'}).sign(new TextEncoder().encode(env.SESSION_KEY));
 const jwt = await sign();
 const api = editorOrigin + '/api/content';
 const sha = 'a'.repeat(40);
@@ -32,13 +33,13 @@ function github(url, options) {
   return Response.json({ type:'file', sha, encoding:'base64', content:Buffer.from(JSON.stringify(original)).toString('base64') });
 }
 const request = (token, body, origin = editorOrigin, mock = github) => handle(new Request(api, {
-  headers: { 'Cf-Access-Jwt-Assertion': token, origin, 'Content-Type': 'application/json' },
+  headers: { cookie:'__Host-editor='+token, origin, 'Content-Type': 'application/json' },
   method: body ? 'POST' : 'GET', body: JSON.stringify(body)
-}), env, publicKey, mock);
+}), env, mock);
 
-test('reject missing, forged, expired, wrong account, audience, issuer and cross-origin writes', async () => {
-  for (const token of ['', 'forged', await sign({exp:1}), await sign({email:'other@example.org'}),
-    await sign({aud:'other'}), await sign({iss:'other'})]) {
+test('reject missing, forged, expired, wrong account, audience, old session and cross-origin writes', async () => {
+  for (const token of ['', 'forged', await sign({exp:1}), await sign({sub:'other'}),
+    await sign({aud:'other'}), await sign({iat:1})]) {
     assert.equal((await request(token)).status,403);
   }
   assert.equal((await request(jwt, {}, 'https://other.example')).status,403);
@@ -67,17 +68,23 @@ test('Chrome enters from Pages and publishes one edit using isolated responses',
     await page.route('**/*',async route => {
       const req = route.request();
       const url = new URL(req.url());
-      if (url.href === api) {
-        const response = await request(jwt,req.postDataJSON() ?? undefined,req.headers().origin);
-        return route.fulfill({status:response.status,json:await response.json()});
+      if (url.origin === editorOrigin && url.pathname.startsWith('/api/')) {
+        const response = await handle(new Request(url,{method:req.method(), headers:await req.allHeaders(),body:req.postData()}),env,github);
+        return route.fulfill({status:response.status,headers:Object.fromEntries(response.headers),body:await response.text()});
       }
       if (url.href === site.pagesUrl+'editor.html') return route.fulfill({path:'editor.html'});
       if (url.href.startsWith(site.pagesUrl+site.path)) return route.fulfill({json:saved || original, headers:{'Access-Control-Allow-Origin':'*'}});
-      if (url.pathname === '/cdn-cgi/access/logout') return route.fulfill({body:'Logged out'}); if (url.origin !== editorOrigin) return route.abort();
+      if (url.origin !== editorOrigin) return route.abort();
       return route.fulfill({path:'.local/editor'+(url.pathname==='/'?'/index.html':url.pathname)});
     });
     await page.goto(site.pagesUrl+'editor.html');
     await page.waitForURL(editorOrigin+'/');
+    await page.fill('#email',env.EDITOR_EMAIL);
+    await page.fill('#password','wrong');
+    await page.click('#login-form button');
+    await page.waitForSelector('#login-error:not(:empty)');
+    await page.fill('#password',password);
+    await page.click('#login-form button');
     await page.locator('button[aria-label^="עריכת "]').first().click();
     await page.locator('#item-title').fill('בדיקת שמירה מקומית');
     await page.locator('#publish-item').click();
@@ -87,6 +94,6 @@ test('Chrome enters from Pages and publishes one edit using isolated responses',
     assert.deepEqual(saved.courses,original.courses);
     assert.deepEqual(saved.synonymGroups,original.synonymGroups);
     await page.locator('#logout').click();
-    await page.waitForURL('**/cdn-cgi/access/logout');
+    await page.waitForSelector('#email');
   } finally { await browser.close(); }
 });

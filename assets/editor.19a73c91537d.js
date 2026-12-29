@@ -346,7 +346,11 @@ async function loadEditor() {
 
 $('#logout').addEventListener('click', async () => {
   if (!await discardChanges()) return;
-  location.assign('/cdn-cgi/access/logout');
+  try {
+    const result = await auth('logout', {});
+    if (!result.ok) throw new Error();
+    location.reload();
+  } catch { message($('#editor-message'), 'היציאה נכשלה. נסי שוב.', 'danger'); }
 });
 $$('[data-view]').forEach(node => node.addEventListener('click', () => switchView(node.dataset.view)));
 $('#new-item').addEventListener('click', () => openItem());
@@ -445,4 +449,26 @@ window.addEventListener('beforeunload', event => {
   if (isDirty() || busy) { event.preventDefault(); event.returnValue = ''; }
 });
 
-loadEditor();
+function auth(action, body) {
+  return fetch('/api/'+action, {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+}
+$('#login-form').addEventListener('submit', async event => {
+  event.preventDefault();
+  const button = event.submitter;
+  button.disabled = true;
+  try {
+    const result = await auth('login',{email:$('#email').value.trim(),password:$('#password').value});
+    if (result.ok) { location.reload(); return; }
+    $('#login-error').textContent = result.status === 429 ? 'נסי שוב בעוד דקה.' :
+      result.status === 401 ? 'כתובת המייל או הסיסמה שגויות.' : 'הכניסה עדיין אינה זמינה.';
+  } catch { $('#login-error').textContent = 'בדקי את החיבור ונסי שוב.'; }
+  finally { $('#password').value = ''; button.disabled = false; }
+});
+async function start() {
+  try {
+    const result = await fetch('/api/session',{cache:'no-store'});
+    if (result.ok) return loadEditor();
+  } catch { $('#login-error').textContent = 'בדקי את החיבור.'; }
+  $('#signin').hidden = false;
+}
+start();

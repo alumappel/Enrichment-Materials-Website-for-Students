@@ -1,29 +1,14 @@
-import { createRemoteJWKSet, jwtVerify } from 'jose';
+import { authenticate, session } from './auth.mjs';
 import { GitHubClient, ConflictError } from './src/github.mjs';
 import { site, editorOrigin } from './src/site.mjs';
-
-let keys;
-export async function authorized(request, env, keySet) {
-  const token = request.headers.get('Cf-Access-Jwt-Assertion');
-  const issuer = env.ACCESS_ISSUER;
-  if (!token || !/^https:\/\/[a-z0-9-]+\.cloudflareaccess\.com$/.test(issuer)
-      || !env.ACCESS_AUD || !env.EDITOR_EMAIL) return false;
-  try {
-    const jwks = keySet ?? (keys ??= createRemoteJWKSet(new URL(issuer + '/cdn-cgi/access/certs')));
-    const { payload } = await jwtVerify(token, jwks, {
-      issuer, audience: env.ACCESS_AUD, algorithms: ['RS256'], requiredClaims: ['exp', 'sub', 'email']
-    });
-    return payload.type === 'app' && payload.email.toLowerCase() === env.EDITOR_EMAIL.toLowerCase();
-  } catch { return false; }
-}
 
 function json(status, data = {}) {
   return Response.json(data, { status, headers: { 'Cache-Control': 'no-store' } });
 }
 
-export async function handle(request, env, keySet, upstream = fetch) {
+export async function handle(request, env, upstream = fetch) {
   const url = new URL(request.url);
-  if (url.origin !== editorOrigin || !await authorized(request, env, keySet)) return json(403);
+  if (url.origin !== editorOrigin) return json(403);
   if (url.pathname === '/' || url.pathname.startsWith('/assets/')) {
     const asset = await env.ASSETS.fetch(request);
     const response = new Response(asset.body, asset);
@@ -32,6 +17,9 @@ export async function handle(request, env, keySet, upstream = fetch) {
     response.headers.set('Referrer-Policy', 'no-referrer');
     return response;
   }
+  if (['/api/login','/api/logout'].includes(url.pathname)) return authenticate(request, env, url.pathname === '/api/logout');
+  if (!await session(request, env)) return json(403);
+  if (url.pathname === '/api/session') return json(200);
   if (url.pathname !== '/api/content') return json(404);
   if (!env.GITHUB_TOKEN) return json(503);
   const client = new GitHubClient(site, env.GITHUB_TOKEN, (target, options) => {
