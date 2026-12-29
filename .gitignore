@@ -2,3 +2,7 @@ node_modules/
 .local/
 *.log
 vendor/uicons/license-private.*
+
+.wrangler/
+.dev.vars*
+.env*

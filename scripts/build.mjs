@@ -10,6 +10,7 @@ await mkdir(assets, { recursive: true });
 const outputs = new Set();
 function hash(value) { return createHash('sha256').update(value).digest('hex').slice(0, 12); }
 async function asset(name, extension, contents) {
+  if (typeof contents === 'string') contents = contents.replaceAll('\r\n', '\n');
   const filename = `${name}.${hash(contents)}.${extension}`;
   await writeFile(resolve(assets, filename), contents); outputs.add(filename);
   return `assets/${filename}`;
@@ -57,3 +58,14 @@ for (const name of await readdir(assets)) {
 }
 await writeFile(resolve(assets, 'manifest.json'), JSON.stringify({ version: '1.0.0', bootstrap: '5.3.8', uicons: '3.3.1', files: [...outputs].sort() }, null, 2) + '\n');
 console.log(`Built index.html and editor.html; ${outputs.size} assets with content hashes.`);
+import { cp } from 'node:fs/promises';
+import { editorOrigin } from '../src/site.mjs';
+const directory = resolve(root, '.local/editor');
+await mkdir(directory, { recursive: true });
+for (const file of outputs) await cp(resolve(assets, file), resolve(directory, 'assets', file));
+await cp(resolve(root, 'editor.html'), resolve(directory, 'index.html'));
+await writeFile(resolve(root, 'editor.html'), `<!doctype html>
+<html lang="he" dir="rtl"><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0;url=${editorOrigin}/">
+<title>כניסה לעורך</title><a href="${editorOrigin}/">כניסה מאובטחת לעורך</a></html>
+`);

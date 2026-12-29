@@ -10,5 +10,13 @@
     "test:data": "node scripts/validate-data.mjs",
     "fixtures": "node scripts/fixtures.mjs"
   },
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "jose": "^6.3.1"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1"
+  }
 }

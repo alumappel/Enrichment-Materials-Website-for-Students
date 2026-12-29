@@ -3,35 +3,14 @@ import {
   validateData, applyChange, selectItems, formatDate, localDateInput, israelInputToIso,
   embedLink, embedCode
 } from './core.mjs';
-import { GitHubClient, ConflictError, validateConnection } from './github.mjs';
+import { remote, ConflictError } from './remote.mjs';
 import { $, $$, el, icon, button, bilingual, contentCard, options, message, announce,
   showDialog, confirmAction, copyText } from './dom.mjs';
 
-let config, data, client = null, baselineSha = null, view = 'active', busy = false;
+let data, client = remote, baselineSha = null, view = 'active', busy = false;
 let originalItem = null, itemId, originalDateValue, itemDirty = false;
-let editedCourse = null, editedSynonym = null, synonymId, smallFormDirty = false, settingsEpoch = 0;
+let editedCourse = null, editedSynonym = null, synonymId, smallFormDirty = false;
 let pendingOperation = null, conflictLatest = null, publication = null, publicationTimer, checking = false;
-const CONNECTION_KEY = 'enrichment.connection.v1';
-const SESSION_KEY = 'enrichment.editor.session.v1';
-
-function remember(key, value) {
-  try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* Storage is optional. */ }
-}
-function recalled(key) {
-  try { return JSON.parse(localStorage.getItem(key) || 'null'); } catch { return null; }
-}
-function setSession(value) {
-  try { if (value) sessionStorage.setItem(SESSION_KEY, config.login.passwordHash); else sessionStorage.removeItem(SESSION_KEY); }
-  catch { /* Browsers can disable storage in an iframe. */ }
-}
-function hasSession() {
-  try { return sessionStorage.getItem(SESSION_KEY) === config.login.passwordHash; } catch { return false; }
-}
-async function passwordHash(password) {
-  const bytes = new TextEncoder().encode(`${config.login.salt}:${password}`);
-  const digest = await crypto.subtle.digest('SHA-256', bytes);
-  return [...new Uint8Array(digest)].map(byte => byte.toString(16).padStart(2, '0')).join('');
-}
 function isDirty() { return itemDirty || smallFormDirty; }
 async function discardChanges() {
   if (!isDirty()) return true;
@@ -99,7 +78,7 @@ function renderList() {
     status.addEventListener('click', () => changeItemStatus(item));
     actions.append(edit, status); details.append(el('p', 'record-meta mt-2', item.description));
     const isFile = item.type === 'file';
-    const link = el('a', 'material-link', isFile ? 'פתיחת הקובץ' : 'פתיחת הפריט'); link.href = resolveContentUrl(item.url); link.target = '_blank'; link.rel = 'noopener noreferrer';
+    const link = el('a', 'material-link', isFile ? 'פתיחת הקובץ' : 'פתיחת הפריט'); link.href = resolveContentUrl(item.url, publicBase()); link.target = '_blank'; link.rel = 'noopener noreferrer';
     link.setAttribute('aria-label', `פתיחת ${item.title} ${isFile ? 'בלשונית חדשה או כהורדה' : 'בלשונית חדשה'}`); link.append(icon(isFile ? 'file' : 'external'));
     details.append(link); record.append(details, date, actions); list.append(record);
   });
@@ -214,10 +193,6 @@ async function commitChange(kind, value, { remove = false, errorTarget = $('#edi
   try { applyChange(data, change); } catch (error) { message(errorTarget, error.message, 'danger'); return false; }
   setBusy(true); $('#editor-message').hidden = true;
   try {
-    if (!client) {
-      data = applyChange(data, change);
-      message($('#editor-message'), 'תצוגת ההדגמה עודכנה בעורך בלבד. רענון יטען שוב את קובץ הדוגמה; לפרסום באתר יש לחבר GitHub.', 'info');
-    } else {
       const result = await client.publish(change, baselineSha, stage => {
         message($('#editor-message'), stage, 'info'); announce(stage);
       });
@@ -229,7 +204,6 @@ async function commitChange(kind, value, { remove = false, errorTarget = $('#edi
       $('#publication-revision').textContent = change.operationId;
       $('#deployment-link').href = `https://github.com/${encodeURIComponent(client.config.owner)}/${encodeURIComponent(client.config.repo)}/actions`;
       clearTimeout(publicationTimer); publicationTimer = setTimeout(checkPublication, 2000);
-    }
     pendingOperation = null; refreshSelectors(); announce(client ? 'השינוי נשמר במאגר וממתין לאימות באתר' : 'תצוגת ההדגמה עודכנה');
     return true;
   } catch (error) {
@@ -279,7 +253,7 @@ async function changeItemStatus(item) {
 }
 
 function publicBase() {
-  const saved = client?.config || recalled(CONNECTION_KEY) || config.github;
+  const saved = client.config;
   if (saved?.pagesUrl) {
     try { if (new URL(saved.pagesUrl).protocol === 'https:') return saved.pagesUrl; } catch { /* Use local URL. */ }
   }
@@ -352,22 +326,12 @@ function openSynonym(group = null) {
   showDialog($('#synonym-dialog')); $('#synonym-terms').focus();
 }
 
-function openSettings() {
-  settingsEpoch++;
-  const saved = client?.config || recalled(CONNECTION_KEY) || config.github;
-  for (const [id, key] of [['github-owner', 'owner'], ['github-repo', 'repo'], ['github-branch', 'branch'], ['github-path', 'path'], ['github-pages', 'pagesUrl']]) {
-    $(`#${id}`).value = saved?.[key] || (key === 'branch' ? 'main' : key === 'path' ? 'data/content.json' : '');
-  }
-  $('#github-token').value = ''; $('#settings-error').hidden = true;
-  showDialog($('#settings-dialog'));
-}
-
 async function loadEditor() {
-  $('#login-view').hidden = true; $('#editor-view').hidden = false;
+  $('#editor-view').hidden = false;
   message($('#editor-message'), 'טוענים חומרי העשרה', 'info');
   setBusy(true);
   try {
-    data = assertData(await fetchJson('data/content.json'));
+    ({ data, sha: baselineSha } = await client.read());
     setBusy(false);
     $('#new-item').disabled = false; $('#editor-message').hidden = true;
     refreshSelectors(); updateConnectionDisplay(); await switchView('active', { force: true, focus: false });
@@ -380,25 +344,9 @@ async function loadEditor() {
   }
 }
 
-$('#login-form').addEventListener('submit', async event => {
-  event.preventDefault(); $('#login-error').hidden = true;
-  $('#login-button').disabled = true;
-  try {
-    if (!config) config = await fetchJson('config.json');
-    if ($('#username').value.trim() !== config.login.username || await passwordHash($('#password').value) !== config.login.passwordHash) {
-      message($('#login-error'), 'שם המשתמש או הסיסמה אינם נכונים.', 'danger'); $('#username').focus(); return;
-    }
-    setSession(true); $('#password').value = ''; await loadEditor();
-  } catch {
-    message($('#login-error'), 'לא ניתן לטעון את הגדרות הכניסה. פתחו דרך שרת מקומי ונסו שוב.', 'danger');
-  } finally { $('#login-button').disabled = false; }
-});
 $('#logout').addEventListener('click', async () => {
   if (!await discardChanges()) return;
-  client = null; baselineSha = null; publication = null; clearTimeout(publicationTimer);
-  pendingOperation = null; itemDirty = false; smallFormDirty = false;
-  $('#github-token').value = ''; setSession(false); $('#editor-view').hidden = true; $('#login-view').hidden = false;
-  $('#publication-box').hidden = true; $('#login-error').hidden = true; $('#username').focus();
+  location.assign('/cdn-cgi/access/logout');
 });
 $$('[data-view]').forEach(node => node.addEventListener('click', () => switchView(node.dataset.view)));
 $('#new-item').addEventListener('click', () => openItem());
@@ -453,41 +401,6 @@ $('#synonym-form').addEventListener('submit', async event => {
   }
 });
 
-$('#open-settings').addEventListener('click', openSettings);
-$('#settings-form').addEventListener('submit', async event => {
-  event.preventDefault(); if ($('#connect-button').disabled || busy) return;
-  const settings = {
-    owner: $('#github-owner').value.trim(), repo: $('#github-repo').value.trim(), branch: $('#github-branch').value.trim(),
-    path: $('#github-path').value.trim(), pagesUrl: $('#github-pages').value.trim()
-  };
-  const errors = validateConnection(settings);
-  if (!$('#github-token').value.trim()) errors.push('יש להזין מפתח גישה');
-  if (errors.length) { message($('#settings-error'), errors.join('\n'), 'danger'); return; }
-  $('#connect-button').disabled = true; $('#settings-error').hidden = true;
-  const epoch = settingsEpoch;
-  try {
-    const connection = new GitHubClient(settings, $('#github-token').value.trim());
-    const latest = await connection.read();
-    if (epoch !== settingsEpoch || !$('#settings-dialog').open) return;
-    client = connection; data = latest.data; baselineSha = latest.sha;
-    remember(CONNECTION_KEY, settings); $('#github-token').value = '';
-    pendingOperation = null; $('#settings-dialog').close();
-    refreshSelectors(); updateConnectionDisplay();
-    if (!$('#item-view').hidden) { const selected = checked($('#item-courses')); checkboxList($('#item-courses'), selected, 'item-course'); updatePreview(); }
-    else { if (view === 'courses') renderCourses(); else if (view === 'synonyms') renderSynonyms(); else renderList(); }
-    message($('#editor-message'), 'החיבור למאגר נבדק. פרסום יעדכן את קובץ התכנים במאגר.', 'success');
-  } catch (error) { message($('#settings-error'), error.message, 'danger'); }
-  finally { $('#connect-button').disabled = false; }
-});
-$('#demo-mode').addEventListener('click', async () => {
-  if (busy || !await discardChanges()) return;
-  try {
-    const sample = assertData(await fetchJson('data/content.json'));
-    client = null; baselineSha = null; data = sample; pendingOperation = null;
-    $('#github-token').value = ''; $('#settings-dialog').close();
-    refreshSelectors(); updateConnectionDisplay(); await switchView('active', { force: true });
-  } catch (error) { message($('#settings-error'), error.message, 'danger'); }
-});
 $('#check-publication').addEventListener('click', () => { clearTimeout(publicationTimer); checkPublication(); });
 $('#accept-latest').addEventListener('click', () => {
   if (!conflictLatest) return;
@@ -528,16 +441,8 @@ for (const id of ['course-dialog', 'synonym-dialog']) {
     event.preventDefault(); if (!busy && await discardChanges()) { smallFormDirty = false; $(`#${id}`).close(); }
   });
 }
-$('#settings-dialog').addEventListener('close', () => { settingsEpoch++; $('#github-token').value = ''; });
 window.addEventListener('beforeunload', event => {
   if (isDirty() || busy) { event.preventDefault(); event.returnValue = ''; }
 });
 
-async function boot() {
-  try {
-    config = await fetchJson('config.json');
-    if (!config.login?.username || !config.login.passwordHash || !config.login.salt) throw new Error();
-    if (hasSession()) await loadEditor();
-  } catch { message($('#login-error'), 'לא ניתן לטעון את הגדרות המערכת. יש לפתוח דרך שרת מקומי לפי מדריך ההפעלה.', 'danger'); }
-}
-boot();
+loadEditor();
