@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": "publication-6bd3b42c-e18f-4d05-8a69-707d4a12e208",
-  "updatedAt": "2026-11-08T15:36:47.364Z",
+  "revision": "publication-03fe876a-6d1d-4f9b-a701-59c0cd5a6335",
+  "updatedAt": "2026-12-29T15:45:41.731Z",
   "courses": [
     {
       "id": "unity",
@@ -54,6 +54,357 @@
     }
   ],
   "items": [
+    {
+      "id": "item-db8be703-5bc0-4aab-942c-7800d063f4e4",
+      "addedAt": "2026-12-29T15:37:34.530Z",
+      "updatedAt": "2026-12-29T15:44:34.833Z",
+      "title": "איך יוצרים קמטים על דמויות במשחקים?",
+      "description": "הסרטון בוחן איך שיידרים יוצרים מראה של קמטים על דמות, ומדוע מפתחים בוחרים לעיתים לוותר על האפקט.",
+      "type": "video",
+      "url": "https://www.instagram.com/habiboien/reel/DhgvWGCO4Vl/",
+      "courseIds": [
+        "unity"
+      ],
+      "keywords": [
+        "Unity",
+        "שיידרים",
+        "Shaders",
+        "דמויות",
+        "@habiboien"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "item-f857255b-e08d-4c8c-b084-d14cac94d3d9",
+      "addedAt": "2026-12-29T15:37:34.530Z",
+      "updatedAt": "2026-12-29T15:44:34.833Z",
+      "title": "ממסלול לבן למרוץ בשלג עם Three.js",
+      "description": "במרוץ שנבנה בעזרת Claude אפשר לראות מה משתנה כשמפעילים בנפרד תאורה נפחית, השתקפויות, חלקיקים וטכניקות נוספות. דוגמה לניסוח בקשות גרפיות מדויקות למודל.",
+      "type": "video",
+      "url": "https://www.instagram.com/holcdenis/reel/DhbFapateJF/",
+      "courseIds": [
+        "unity",
+        "web-development"
+      ],
+      "keywords": [
+        "Three.js",
+        "Claude",
+        "תאורה",
+        "גרפיקה תלת־ממדית",
+        "@holcdenis"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "item-4388dfc0-0238-4bf2-8aa6-498930fb7c75",
+      "addedAt": "2026-12-29T15:37:34.530Z",
+      "updatedAt": "2026-12-29T15:44:34.833Z",
+      "title": "ברכת חג בשלושה צירים ב־Blender",
+      "description": "ברכה מונפשת שמשחקת עם שמות הצירים X, Y ו־Z ועם המונח Nodes. דוגמה לשילוב הומור מקצועי בעיצוב תלת־ממדי.",
+      "type": "video",
+      "url": "https://www.instagram.com/santerisalmivisual/reel/DhTefaRK7ag/",
+      "courseIds": [
+        "unity"
+      ],
+      "keywords": [
+        "Blender",
+        "אנימציה",
+        "CGI",
+        "צירים",
+        "@santerisalmivisual"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "item-768c2a05-d5af-4fbd-970f-71fa6be25cf0",
+      "addedAt": "2026-12-29T15:37:34.530Z",
+      "updatedAt": "2026-12-29T15:37:34.530Z",
+      "title": "עשר תנועות קטנות שנותנות משוב בממשק",
+      "description": "מה קורה לכפתור בזמן טעינה, ואיך מראים שצריך להמשיך ללחוץ כדי לאשר מחיקה? עשר דוגמאות למעברים שמבהירים למשתמש מה השתנה בעקבות הפעולה שלו.",
+      "type": "video",
+      "url": "https://www.instagram.com/theecommguy/reel/Dg_YniKNg2k/",
+      "courseIds": [
+        "web-design",
+        "web-development",
+        "design"
+      ],
+      "keywords": [
+        "מיקרו־אינטראקציות",
+        "UI",
+        "UX",
+        "אנימציה",
+        "@theecommguy"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "item-66546558-14ca-43af-89df-188276713824",
+      "addedAt": "2026-12-29T15:37:34.530Z",
+      "updatedAt": "2026-12-29T15:44:34.833Z",
+      "title": "האם אפשר לזהות טקסט שנכתב בעזרת Claude?",
+      "description": "סרטון קצר לדיון בשימוש ב־AI בכתיבה. אילו סימנים גורמים לנו לחשוב שטקסט נוצר בעזרת מודל, ומתי חשוב לציין את השימוש בו?",
+      "type": "video",
+      "url": "https://www.instagram.com/bengusberg/reel/Dg_RovGt3Jy/",
+      "courseIds": [
+        "web-development",
+        "web-design",
+        "learning-skills"
+      ],
+      "keywords": [
+        "Claude",
+        "כתיבה",
+        "שקיפות",
+        "בינה מלאכותית",
+        "@bengusberg"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "item-5f8ce8cf-2a92-4746-b45e-aea548102bdd",
+      "addedAt": "2026-12-29T15:37:34.530Z",
+      "updatedAt": "2026-12-29T15:44:34.833Z",
+      "title": "אותה קשת, שביל אחר ב־Unity",
+      "description": "הקשת בסצנה נשארת במקומה ורק השביל משתנה. הדגמה עם RockCanvas שמזמינה להשוות איך תוואי הדרך מכוון את מבט השחקן ואת התנועה שלו במרחב.",
+      "type": "video",
+      "url": "https://www.instagram.com/moonlightember1/reel/Dg-LValxHyL/",
+      "courseIds": [
+        "unity"
+      ],
+      "keywords": [
+        "RockCanvas",
+        "עיצוב שלבים",
+        "Unity",
+        "סביבה",
+        "@moonlightember1"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "item-89976053-9280-495e-a736-ca1aff2e077b",
+      "addedAt": "2026-12-29T15:37:34.530Z",
+      "updatedAt": "2026-12-29T15:37:34.530Z",
+      "title": "איך מסוע ב־Factorio זז בעזרת שני מספרים?",
+      "description": "במקום להזיז כל פריט בנפרד, המשחק שומר את המרווחים בין הפריטים. כשהמסוע נע כיחידה אחת, מספיק לעדכן את המרווחים בקצוות. דוגמה להשפעת ייצוג נתונים על ביצועים.",
+      "type": "video",
+      "url": "https://www.instagram.com/debugraccoon/reel/DfxKePmBmXN/",
+      "courseIds": [
+        "computer-science",
+        "unity"
+      ],
+      "keywords": [
+        "Factorio",
+        "אופטימיזציה",
+        "מבני נתונים",
+        "אלגוריתמים",
+        "@debugraccoon"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "item-e1df8928-38e2-4625-a767-9a859fd256e4",
+      "addedAt": "2026-12-29T15:37:34.530Z",
+      "updatedAt": "2026-12-29T15:44:34.833Z",
+      "title": "אפקט שחייה בעזרת שיידרים במשחק פיקסלים",
+      "description": "הדגמה מתוך משחק אינדי שמציגה שימוש בשיידרים בזמן שחייה. כדאי לעקוב אחרי המפגש בין הדמות לפני המים ולבחון איך נוצרת תחושת הטבילה.",
+      "type": "video",
+      "url": "https://www.instagram.com/challacade/reel/DfDDsItycz4/",
+      "courseIds": [
+        "unity"
+      ],
+      "keywords": [
+        "שיידרים",
+        "מים",
+        "Pixel Art",
+        "Shaders",
+        "@challacade"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "item-8c7cdb76-caca-4dfc-a15c-352177c64b35",
+      "addedAt": "2026-12-29T15:37:34.530Z",
+      "updatedAt": "2026-12-29T15:37:34.530Z",
+      "title": "מתי אפשר לפתוח דלת במשחק?",
+      "description": "איך מזהים ששחקן גם קרוב לדלת וגם מסתכל עליה? הדגמה של שילוב אזור הפעלה לבדיקת קרבה עם קרן לבדיקת כיוון המבט ב־Unity.",
+      "type": "video",
+      "url": "https://www.instagram.com/gamedevinspire/reel/Df432zjBLPR/",
+      "courseIds": [
+        "unity"
+      ],
+      "keywords": [
+        "Unity",
+        "Trigger",
+        "Raycast",
+        "אינטראקציה",
+        "@gamedevinspire"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "item-b48d7db0-abd8-43b9-b63c-7eaec18b0774",
+      "addedAt": "2026-12-29T15:37:34.530Z",
+      "updatedAt": "2026-12-29T15:37:34.530Z",
+      "title": "ספירת בעלי חיים בעזרת מילון ב־Python",
+      "description": "איך בודקים אם לתיבת נח נכנס זוג מכל מין? משתמשים בשם המין כמפתח במילון, מתחילים מאפס ומעדכנים את המונה בכל כניסה של בעל חיים.",
+      "type": "video",
+      "url": "https://www.instagram.com/christcoded.bible/reel/Df0tEcBj90y/",
+      "courseIds": [
+        "computer-science"
+      ],
+      "keywords": [
+        "Python",
+        "מילון",
+        "Dictionary",
+        "ספירה",
+        "@christcoded.bible"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "item-72666880-b141-41e9-92bd-976ef7ea3225",
+      "addedAt": "2026-12-29T15:37:34.530Z",
+      "updatedAt": "2026-12-29T15:37:34.530Z",
+      "title": "15 סיכוני אבטחה ביישומים שנבנו בעזרת AI",
+      "description": "סקירה של סיכונים ביישומים שנוצרו בשיטת Vibe Coding. אפשר להשתמש בה כנקודת פתיחה לדיון בכיתה על הבדיקות שכדאי לבצע לפני שמפרסמים יישום.",
+      "type": "video",
+      "url": "https://www.instagram.com/softwarebyjoe/reel/DfzL5ZESObX/",
+      "courseIds": [
+        "web-development",
+        "ai-api"
+      ],
+      "keywords": [
+        "אבטחת יישומים",
+        "Vibe Coding",
+        "פיתוח אתרים",
+        "@softwarebyjoe"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "item-0f3f3f3c-49be-4480-9cb1-a07d2ce69df1",
+      "addedAt": "2026-12-29T15:37:34.530Z",
+      "updatedAt": "2026-12-29T15:37:34.530Z",
+      "title": "האם היום ה־700 הוא יום שביעי? מודולו ב־Python",
+      "description": "איך מזהים מיקום במחזור של שבעה ימים בלי לספור מההתחלה? הסרטון מדגים את אופרטור שארית החלוקה (%) ואת המשמעות של שארית אפס.",
+      "type": "video",
+      "url": "https://www.instagram.com/christcoded.bible/reel/DflQWRIExxw/",
+      "courseIds": [
+        "computer-science"
+      ],
+      "keywords": [
+        "Python",
+        "מודולו",
+        "שארית חלוקה",
+        "מחזוריות",
+        "@christcoded.bible"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "item-c89adaef-7a13-4146-bbbb-091cab53627c",
+      "addedAt": "2026-12-29T15:37:34.530Z",
+      "updatedAt": "2026-12-29T15:37:34.530Z",
+      "title": "דילוג על איטרציה עם continue ב־Python",
+      "description": "דרך סיפור פסח מדגים הסרטון איך לעבור בלולאה על רשימת בתים, לבדוק תנאי בכל בית ולדלג על המשך הטיפול בבית הנוכחי בלי לעצור את הלולאה.",
+      "type": "video",
+      "url": "https://www.instagram.com/christcoded.bible/reel/Dfs-jW-AQj0/",
+      "courseIds": [
+        "computer-science"
+      ],
+      "keywords": [
+        "Python",
+        "continue",
+        "לולאות",
+        "תנאים",
+        "@christcoded.bible"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "item-8e940e27-2dcf-4cf0-bfdc-dde3a9b22f5a",
+      "addedAt": "2026-12-29T15:37:34.530Z",
+      "updatedAt": "2026-12-29T15:44:34.833Z",
+      "title": "מערכת החינוך של היום במבט הומוריסטי",
+      "description": "מערכון קצר על מערכת החינוך. כפתיח לדיון, נסו לזהות מה היוצר בחר להקצין ואיזו הנחה על הוראה או למידה עומדת מאחורי הבדיחה.",
+      "type": "video",
+      "url": "https://www.instagram.com/argenby/reel/Dfmac58O73c/",
+      "courseIds": [
+        "learning-technologies",
+        "learning-skills"
+      ],
+      "keywords": [
+        "הוראה",
+        "למידה",
+        "הומור",
+        "מערכת החינוך",
+        "@argenby"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "item-52c37a4c-3552-4032-b8c8-0622dba1dfa6",
+      "addedAt": "2026-12-29T15:37:34.530Z",
+      "updatedAt": "2026-12-29T15:44:34.833Z",
+      "title": "ארבעה כלים לעבודה עם Claude Code",
+      "description": "היכרות עם Karpathy Skills, Claude Octopus, Superpowers ו־I Have ADHD. הסרטון משווה בין הנחיות לקוד ממוקד, הצלבת תשובות בין מודלים, תכנון בדיקות מראש וקיצור תשובות.",
+      "type": "video",
+      "url": "https://www.instagram.com/ahmadw.ai/reel/DfUwa4xSTmX/",
+      "courseIds": [
+        "web-development",
+        "ai-api"
+      ],
+      "keywords": [
+        "Claude Code",
+        "תוספים",
+        "בדיקות",
+        "Vibe Coding",
+        "@ahmadw.ai"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "item-e3b5d192-b235-40b0-aca3-42bd5f0dbc56",
+      "addedAt": "2026-12-29T15:37:34.530Z",
+      "updatedAt": "2026-12-29T15:44:34.833Z",
+      "title": "איך לבקש מעוזר AI לכתוב פחות קוד",
+      "description": "ארבע הנחיות בהשראת אנדריי קרפתי לעבודה עם עוזר תכנות. מציפים הנחות מראש, מבקשים פתרון מינימלי, מגבילים את היקף השינויים ומגדירים בדיקה שמשחזרת את התקלה.",
+      "type": "video",
+      "url": "https://www.instagram.com/agenticfact/reel/DfKQ1d6o-r3/",
+      "courseIds": [
+        "unity",
+        "web-development",
+        "computer-science",
+        "ai-api"
+      ],
+      "keywords": [
+        "Andrej Karpathy",
+        "בדיקות תוכנה",
+        "הנדסת הנחיות",
+        "קוד",
+        "@agenticfact"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "item-208981cb-6e4e-417e-bbd2-29d5b0487b91",
+      "addedAt": "2026-12-29T15:37:34.530Z",
+      "updatedAt": "2026-12-29T15:44:34.833Z",
+      "title": "איך נראית אותה תמונה במספרי משקפיים שונים?",
+      "description": "המחשה של הבדלים בחדות הראייה. נסו לזהות אילו פרטים נעלמים ראשונים ולחשוב מה המשמעות לבחירת גודל הטקסט והניגודיות בממשק.",
+      "type": "video",
+      "url": "https://www.instagram.com/byroneyecare/reel/DbtkAlvJ97F/",
+      "courseIds": [
+        "accessibility"
+      ],
+      "keywords": [
+        "נגישות",
+        "ראייה",
+        "קריאות",
+        "ניגודיות",
+        "@byroneyecare"
+      ],
+      "status": "published"
+    },
     {
       "id": "item-0001",
       "addedAt": "2026-10-05T00:00:00Z",
