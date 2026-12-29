@@ -1,3 +1,4 @@
+import { initReels } from './reels.3a4cdbe7416a.js';
 import { TYPES, PAGE_SIZE, courseScope, selectItems, fetchJson, assertData } from './core.7afeeec32df5.js';
 import { $, el, icon, contentCard, options, message, announce } from './dom.9135b63e3c57.js';
 import { bindDropdown, bindCheckboxLabel } from './dropdown.dbb5ad21adf7.js';
@@ -119,6 +120,7 @@ async function load() {
     if (scope.unknown.length && scope.valid.length) message($('#course-warning'), `חלק מהקורסים לא נמצאו: ${scope.unknown.join(', ')}. מוצגים רק הקורסים שנמצאו.`, 'warning');
     $('#search-input').disabled = false; $('#course-select').disabled = false;
     render();
+    initReels(data, scope);
   } catch (error) {
     $('#error-state').hidden = false;
     $('#error-detail').textContent = error.name === 'DataError' ? 'קובץ התכנים אינו תקין. פנו למרצה.' :

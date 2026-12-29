@@ -44,7 +44,7 @@ async function moduleAsset(name) {
 }
 const publicJs = await moduleAsset('public.mjs');
 const editorJs = await moduleAsset('editor.mjs');
-const replacements = { BOOTSTRAP: bootstrap, ICONS: icons, STYLE: style, PUBLIC: publicJs, EDITOR: editorJs, BUDDIES: buddies };
+const replacements = { REELS: await asset("reels", "css", await readFile(resolve(root, "src/reels.css"), "utf8")), BOOTSTRAP: bootstrap, ICONS: icons, STYLE: style, PUBLIC: publicJs, EDITOR: editorJs, BUDDIES: buddies };
 for (const [i, name] of ['index', 'editor'].entries()) {
   const html = pages[i].replace(/\{\{(\w+)\}\}/g, (_, key) => {
     if (!replacements[key]) throw new Error(`Unknown template asset: ${key}`);

@@ -1,0 +1,52 @@
+#start{display:flex;align-items:center;gap:16px;position:relative;isolation:isolate;overflow:hidden;width:100%;border:1px solid #181466;border-radius:20px 20px 20px 7px;padding:9px 22px;color:#fff;background:radial-gradient(ellipse at 40% 120%,#7862e6,transparent 64%),linear-gradient(110deg,#252392,#5639c5 67%,#302299);box-shadow:0 3px #11115e;white-space:nowrap;text-align:right;margin:0}
+#start strong{font-size:clamp(17px,2.6vw,24px);letter-spacing:-.03em}
+#start .play{background:#ffdc54;color:#11155e;border-radius:30px;padding:8px 18px;font-weight:650;margin-inline-start:auto;box-shadow:0 3px #181466;transition:transform .2s}
+#start .deck{width:57px;height:48px;flex:none;overflow:visible}
+#start .trail{position:absolute;left:35%;top:50%;transform:translateY(-50%);width:30%;height:120px;z-index:-1}
+#start::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 40%,#ffffff25 50%,transparent 60%);transform:translateX(110%)}
+#start:hover .play,#start:focus-visible .play{transform:translateY(-2px)}
+#reels{padding:0;width:min(356px,calc(100vw - 12px));max-width:none;max-height:calc(100dvh - 12px);overflow:auto;border:1px solid #15175b;border-radius:22px;background:#f5f3ff;color:#11155e;box-shadow:0 20px 70px #09043155;margin:auto}
+#reels::backdrop{background:#110d43a6;backdrop-filter:blur(4px)}
+#reels header{display:flex;align-items:center;justify-content:space-between;padding:6px 12px;background:#e7e2ff}
+#reels button{background:white;color:inherit;border:1px solid #17195c;cursor:pointer;border-radius:14px;font-weight:550}
+#reels #closeBtn{width:34px;height:34px;font-size:23px;line-height:1;border:0;border-radius:50%}
+#reels button:disabled{opacity:.45}
+#reels #next{background:#ffdb55}
+#reels section{width:min(330px,calc(100% - 12px));margin:8px auto 10px;position:relative}
+#screen{background:white;overflow:hidden;border-radius:15px;box-shadow:0 3px 12px #16165b16}
+#reels iframe{width:100%;height:626px;display:block;border:0}
+#reels nav{display:grid;grid-template-columns:1fr 42px 1fr;gap:10px;margin:12px 4px 0}
+#reels nav button{height:42px;padding:0 6px;font-size:15px}
+#info{display:grid;place-items:center;border-radius:50%;background:transparent}
+#info[aria-expanded=true]{color:white;background:#242566}
+#details{position:absolute;bottom:81px;inset-inline:5px;background:white;padding:14px;border-radius:16px;border:1px solid #17195c;box-shadow:0 6px 22px #11155e30;max-height:220px;overflow:auto;overflow-wrap:anywhere}
+#reels h1{margin:0;font-size:17px;line-height:1.35}
+#desc{font-size:14px;margin:7px 0}
+#reels a{font-size:14px;color:#403ca3}
+#reels footer{display:flex;align-items:center;gap:10px;margin:6px 8px 0;font-size:13px;color:#55537b}
+#reels progress{flex:1;min-width:0;height:6px;accent-color:#6357c7}
+
+#reels #details h1{font-weight:650}
+@media(max-width:620px){#start{gap:7px;padding:9px 10px}#start .deck{width:38px;height:36px}#start .trail{display:none}#start .play{padding:7px 10px;font-size:14px}}
+@media(max-width:360px){#start .deck{width:28px}#start strong{font-size:15px}#start .play{font-size:13px;padding:6px 8px}}
+
+#invite{position:relative;margin:14px 0 24px}
+#invite:has(#start[hidden]){display:none}
+#motion{position:absolute;left:8px;top:50%;transform:translateY(-50%);width:32px;height:32px;padding:0;background:transparent;color:#ffffffbd;border:0;box-shadow:none;border-radius:50%;font:600 12px Arial;cursor:pointer}#motion:hover,#motion:focus-visible{color:white;background:#ffffff20}
+#motion:focus-visible{outline:3px solid #ffe375;outline-offset:2px}
+#invite #start{padding-left:50px}
+@media(max-width:380px){#invite #start{gap:4px;padding:8px 6px 8px 42px}#motion{left:5px}#start .play{padding:6px;font-size:12px}}
+#invite.paused #start::before,#invite.paused #start *{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){#motion{display:none}#invite #start{padding-left:12px}#start .play{transition:none}}
+@media(prefers-reduced-motion:no-preference){
+#start .deck{animation:nudge 6s ease-in-out infinite}
+#start::before{animation:shine 2.2s .2s 2}
+#start .spark{animation:twinkle 1.5s ease-in-out 3;transform-origin:center;transform-box:fill-box}
+@keyframes nudge{0%,18%,100%{transform:none}6%{transform:translateY(-3px) rotate(-9deg)}12%{transform:rotate(5deg)}}
+#reels[open],#reels iframe{animation:rise .25s ease-out}
+@keyframes deal{0%,100%{transform:rotate(0)}35%{transform:translateY(-3px) rotate(-12deg)}65%{transform:rotate(8deg)}}
+@keyframes shine{to{transform:translateX(-110%)}}
+@keyframes twinkle{50%{transform:scale(.55) rotate(40deg);opacity:.5}}
+@keyframes rise{from{opacity:.2;transform:translateY(16px)}}
+}
+@media(max-width:315px){#invite #start .deck{display:none}#invite #start strong{font-size:14px}}
