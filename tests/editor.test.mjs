@@ -21,6 +21,8 @@ const sha = 'a'.repeat(40);
 const original = JSON.parse(await readFile('data/content.json'));
 let saved;
 function github(url, options) {
+  assert.equal(options.redirect, 'manual');
+  assert.equal(options.cache, undefined);
   assert.equal(new URL(url).pathname, '/repos/' + site.owner + '/' + site.repo + '/contents/data/content.json');
   assert.equal(options.headers.Authorization, 'Bearer ' + env.GITHUB_TOKEN);
   if (options.method === 'PUT') {

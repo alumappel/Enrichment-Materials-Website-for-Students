@@ -24,7 +24,9 @@ export async function handle(request, env, upstream = fetch) {
   if (!env.GITHUB_TOKEN) return json(503);
   const client = new GitHubClient(site, env.GITHUB_TOKEN, (target, options) => {
     options.headers['User-Agent'] = 'enrichment-editor';
-    return upstream(target, { ...options, redirect: 'error' });
+    // Workers use their own fetch receiver and cache options.
+    const { cache, ...init } = options;
+    return upstream.call(globalThis, target, { ...init, redirect: 'manual' });
   });
   try {
     if (request.method === 'GET') return json(200, await client.read());
