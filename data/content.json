@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": "publication-41d95806-e22f-4501-907e-de50ee509ef8",
-  "updatedAt": "2026-12-30T13:56:34.501Z",
+  "revision": "publication-e5776579-99f0-43c9-8294-711eaa7aaaaf",
+  "updatedAt": "2026-12-30T14:00:03.182Z",
   "courses": [
     {
       "id": "unity",
@@ -2301,6 +2301,21 @@
       "description": "אקסל מוביל לבדיקת נגישות דף אינטרנט מטעם הנציבות. כלי עבודה מעולה",
       "type": "tool",
       "url": "https://www.gov.il/he/pages/aninternet_accessibility_form",
+      "courseIds": [
+        "web-development",
+        "accessibility"
+      ],
+      "keywords": [],
+      "status": "published"
+    },
+    {
+      "id": "item-0dbc621d-59fb-45ec-b612-d5ea0bb4b914",
+      "addedAt": "2026-12-30T13:59:00.000Z",
+      "updatedAt": "2026-12-30T14:00:01.922Z",
+      "title": "הסבר על הנגשת אתרי אינטרנט מטעם נציבות שוויון זכויות",
+      "description": "ריכוז מידע מטעם הנציבות",
+      "type": "website",
+      "url": "https://www.gov.il/he/pages/website_accessibility",
       "courseIds": [
         "web-development",
         "accessibility"
