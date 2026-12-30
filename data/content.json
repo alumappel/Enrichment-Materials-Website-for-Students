@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": "publication-147adc0d-fffb-4e2a-b658-ffbd22c0ddd2",
-  "updatedAt": "2026-12-30T14:01:02.558Z",
+  "revision": "publication-ed950f5a-96b2-4aa0-a8ee-3eee8981b94f",
+  "updatedAt": "2026-12-30T14:02:18.442Z",
   "courses": [
     {
       "id": "unity",
@@ -2332,6 +2332,21 @@
       "type": "article",
       "url": "https://www.gov.il/he/pages/how_to_create_accessible_documents",
       "courseIds": [
+        "accessibility"
+      ],
+      "keywords": [],
+      "status": "published"
+    },
+    {
+      "id": "item-2f96c78f-3966-41ca-a355-885075862203",
+      "addedAt": "2026-12-30T14:01:00.000Z",
+      "updatedAt": "2026-12-30T14:02:17.181Z",
+      "title": "רשימת כלים לבדיקת נגישות אתרי אינטרנט",
+      "description": "רשימת כלים לבדיקת התאמנות נגישות באתרים מטעם נציבות שוויון זכויות (לא בהכרח עדכני)",
+      "type": "website",
+      "url": "https://www.gov.il/he/pages/feeding_accessible_context_tools",
+      "courseIds": [
+        "web-development",
         "accessibility"
       ],
       "keywords": [],
