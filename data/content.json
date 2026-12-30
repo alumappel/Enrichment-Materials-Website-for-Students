@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": "publication-dcc56b62-3002-40ef-a731-4451120a3df8",
-  "updatedAt": "2026-12-29T16:25:44.016Z",
+  "revision": "publication-41d95806-e22f-4501-907e-de50ee509ef8",
+  "updatedAt": "2026-12-30T13:56:34.501Z",
   "courses": [
     {
       "id": "unity",
@@ -2289,6 +2289,21 @@
       "url": "https://www.youtube.com/watch?v=HXsyFRPSR70&t=3s",
       "courseIds": [
         "unity"
+      ],
+      "keywords": [],
+      "status": "published"
+    },
+    {
+      "id": "item-7bfd26bc-440a-4f80-821c-7b7719e53ddb",
+      "addedAt": "2026-12-30T13:55:00.000Z",
+      "updatedAt": "2026-12-30T13:56:33.242Z",
+      "title": "טופס לבדיקת נגישות אתרי אינטרנט (מנציבות שוויון זכויות)",
+      "description": "אקסל מוביל לבדיקת נגישות דף אינטרנט מטעם הנציבות. כלי עבודה מעולה",
+      "type": "tool",
+      "url": "https://www.gov.il/he/pages/aninternet_accessibility_form",
+      "courseIds": [
+        "web-development",
+        "accessibility"
       ],
       "keywords": [],
       "status": "published"
