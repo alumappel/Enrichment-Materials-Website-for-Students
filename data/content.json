@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": "publication-e5776579-99f0-43c9-8294-711eaa7aaaaf",
-  "updatedAt": "2026-12-30T14:00:03.182Z",
+  "revision": "publication-147adc0d-fffb-4e2a-b658-ffbd22c0ddd2",
+  "updatedAt": "2026-12-30T14:01:02.558Z",
   "courses": [
     {
       "id": "unity",
@@ -2318,6 +2318,20 @@
       "url": "https://www.gov.il/he/pages/website_accessibility",
       "courseIds": [
         "web-development",
+        "accessibility"
+      ],
+      "keywords": [],
+      "status": "published"
+    },
+    {
+      "id": "item-483577cc-ec78-4f96-bbfe-66ba35632b96",
+      "addedAt": "2026-12-30T14:00:00.000Z",
+      "updatedAt": "2026-12-30T14:01:01.274Z",
+      "title": "קווים מנחים להנגשת מסמכים",
+      "description": "מדריכים להנגשה מטעם נציבות שוויון זכויות",
+      "type": "article",
+      "url": "https://www.gov.il/he/pages/how_to_create_accessible_documents",
+      "courseIds": [
         "accessibility"
       ],
       "keywords": [],
