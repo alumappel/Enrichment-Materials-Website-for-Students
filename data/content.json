@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": "publication-ed950f5a-96b2-4aa0-a8ee-3eee8981b94f",
-  "updatedAt": "2026-12-30T14:02:18.442Z",
+  "revision": "publication-b25ade04-8023-4601-9ae4-06b06a1927d8",
+  "updatedAt": "2026-12-31T14:41:16.368Z",
   "courses": [
     {
       "id": "unity",
@@ -2348,6 +2348,20 @@
       "courseIds": [
         "web-development",
         "accessibility"
+      ],
+      "keywords": [],
+      "status": "published"
+    },
+    {
+      "id": "item-bce1afa1-c067-47d4-9358-76d5492b55f7",
+      "addedAt": "2026-12-31T14:38:00.000Z",
+      "updatedAt": "2026-12-31T14:41:16.121Z",
+      "title": "הסבר על תהליך פיתוח משחק takeoff על snake תוך קבלת משוב ושיקולים בדרך",
+      "description": "סרטון המסביר על תהליך פיתוח משחק של סטודנטית למשחקים של היוצרת  Juniper Dev",
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=X2B-bspZ3Xc",
+      "courseIds": [
+        "unity"
       ],
       "keywords": [],
       "status": "published"
